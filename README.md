@@ -6,7 +6,10 @@ API REST de gestion de cours universitaires développée avec Node.js et Express
 
 https://support1-api.onrender.com
 
-## Technologies utilisées
+>  L'instance gratuite Render se met en veille après 15 minutes d'inactivité.
+> La première requête peut prendre 30-50 secondes — c'est normal !
+
+##  Technologies utilisées
 
 - Node.js v24
 - Express v5
@@ -23,7 +26,37 @@ https://support1-api.onrender.com
 | POST | /api/courses | 201 / 400 | Créer un cours |
 | DELETE | /api/courses/:id | 204 / 404 | Supprimer un cours |
 
-## Lancer le projet en local
+##  Exemples de tests
+
+###  Testables directement dans le navigateur
+
+```
+GET https://support1-api.onrender.com/api/health
+GET https://support1-api.onrender.com/api/courses
+GET https://support1-api.onrender.com/api/courses/1
+GET https://support1-api.onrender.com/api/courses?teacher=Dr Nji
+```
+
+###  Nécessitent Postman ou REST Client
+
+#### Créer un cours
+```http
+POST https://support1-api.onrender.com/api/courses
+Content-Type: application/json
+
+{
+  "title": "Bases de donnees",
+  "teacher": "Dr Tchuente",
+  "credits": 6
+}
+```
+
+#### Supprimer un cours
+```http
+DELETE https://support1-api.onrender.com/api/courses/1
+```
+
+##  Lancer le projet en local
 
 ```bash
 npm install
