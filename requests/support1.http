@@ -1,3 +1,12 @@
+# Documentation des endpoints
+# | Méthode | URL                        | Statut        | Description                  |
+# |---------|----------------------------|---------------|------------------------------|
+# | GET     | /api/health                | 200           | Vérifier que le serveur tourne|
+# | GET     | /api/courses               | 200           | Liste tous les cours          |
+# | GET     | /api/courses?teacher=...   | 200           | Filtre par enseignant         |
+# | GET     | /api/courses/:id           | 200 / 404     | Un cours par id               |
+# | POST    | /api/courses               | 201 / 400     | Créer un cours                |
+# | DELETE  | /api/courses/:id           | 204 / 404     | Supprimer un cours            |
 GET http://localhost:3000/api/health
 
 ###
@@ -13,8 +22,10 @@ Content-Type: application/json
 {
   "title": "Bases de donnees",
   "teacher": "Dr Tchuente",
-  "credits": 6
+  "credits": -1
 }
 
 ###
 DELETE http://localhost:3000/api/courses/1
+###
+GET https://support1-api.onrender.com/api/health
